@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Panel principal del profesor","Profesor visualiza el panel principal","SUCCESS","2026-06-20T12:47:29.8008938-05:00[America/Bogota]","0.0","7.93"
+"Consulta de estudiantes por profesor","Profesor consulta el modulo de estudiantes","SUCCESS","2026-06-20T12:47:38.2068286-05:00[America/Bogota]","0.0","8.15"
+"Reportes academicos del profesor","Profesor consulta reporte de notas","SUCCESS","2026-06-20T12:48:28.9049773-05:00[America/Bogota]","0.0","7.48"

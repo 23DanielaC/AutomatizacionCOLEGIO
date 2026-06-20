@@ -1,0 +1,3 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Consulta de estudiantes por profesor","Profesor consulta el modulo de estudiantes","SUCCESS","2026-06-20T12:58:01.1862051-05:00[America/Bogota]","0.0","10.09"
+"Consulta de estudiantes por profesor","Profesor consulta el modulo de estudiantes","FAILURE","2026-06-20T11:31:14.7749004-05:00[America/Bogota]","0.0","19.39"

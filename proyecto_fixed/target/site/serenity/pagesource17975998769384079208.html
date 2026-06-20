@@ -1,0 +1,86 @@
+<html lang='en'><head><link href='prism/prism.css' rel='stylesheet' /></head><body><script src='prism/prism.js'></script><body><div><pre><code class='language-html'>&lt;html lang="es"&gt;<br/>
+ &lt;head&gt;<br/>
+  &lt;meta charset="UTF-8"&gt;<br/>
+  &lt;title&gt;Colegio Rosario&lt;/title&gt;<br/>
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"&gt;<br/>
+  &lt;style&gt;<br/>
+        .card-pro {<br/>
+            border-radius: 15px;<br/>
+            transition: 0.3s;<br/>
+        }<br/>
+        .card-pro:hover {<br/>
+            transform: scale(1.05);<br/>
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);<br/>
+        }<br/>
+    &lt;/style&gt;<br/>
+ &lt;/head&gt;<br/>
+ &lt;body&gt;<br/>
+  &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;&lt;a class="navbar-brand" href="http://localhost/colegio_rosario/public/index.php/dashboard"&gt;🎓 Colegio Rosario&lt;/a&gt; &lt;button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu"&gt; &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt; &lt;/button&gt;<br/>
+   &lt;div class="collapse navbar-collapse" id="navbarMenu"&gt;<br/>
+    &lt;ul class="navbar-nav mr-auto"&gt;<br/>
+    &lt;/ul&gt;<br/>
+    &lt;div class="navbar-text"&gt;&lt;span class="text-white mr-3"&gt; 👨‍🎓 Estudiante Administrador &lt;/span&gt; &lt;a href="http://localhost/colegio_rosario/public/index.php/logout" class="btn btn-danger btn-sm"&gt;Cerrar sesión&lt;/a&gt;<br/>
+    &lt;/div&gt;<br/>
+   &lt;/div&gt;<br/>
+  &lt;/nav&gt;<br/>
+  &lt;div class="container mt-4"&gt;<br/>
+   &lt;h2 class="text-center mb-4"&gt;Bienvenid@ Administrador&lt;/h2&gt;<br/>
+   &lt;div class="alert alert-warning text-center"&gt;<br/>
+    ⚠ Hay 4 estudiantes sin notas registradas<br/>
+   &lt;/div&gt;<br/>
+   &lt;div class="row text-center"&gt;&lt;!-- ================= ADMIN ================= --&gt;<br/>
+    &lt;div class="col-md-3 mb-3"&gt;<br/>
+     &lt;div class="card bg-primary text-white p-3 shadow"&gt;<br/>
+      &lt;h5&gt;Estudiantes&lt;/h5&gt;<br/>
+      &lt;h2&gt;4&lt;/h2&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/estudiantes" class="btn btn-light btn-sm"&gt;Entrar&lt;/a&gt;<br/>
+     &lt;/div&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="col-md-3 mb-3"&gt;<br/>
+     &lt;div class="card bg-success text-white p-3 shadow"&gt;<br/>
+      &lt;h5&gt;Profesores&lt;/h5&gt;<br/>
+      &lt;h2&gt;4&lt;/h2&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/profesores" class="btn btn-light btn-sm"&gt;Entrar&lt;/a&gt;<br/>
+     &lt;/div&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="col-md-3 mb-3"&gt;<br/>
+     &lt;div class="card bg-warning text-white p-3 shadow"&gt;<br/>
+      &lt;h5&gt;Materias&lt;/h5&gt;<br/>
+      &lt;h2&gt;7&lt;/h2&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/materias" class="btn btn-light btn-sm"&gt;Entrar&lt;/a&gt;<br/>
+     &lt;/div&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="col-md-3 mb-3"&gt;<br/>
+     &lt;div class="card bg-dark text-white p-3 shadow"&gt;<br/>
+      &lt;h5&gt;Cursos&lt;/h5&gt;<br/>
+      &lt;h2&gt;5&lt;/h2&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/cursos" class="btn btn-light btn-sm"&gt;Entrar&lt;/a&gt;<br/>
+     &lt;/div&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="col-md-4 mt-3"&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/evaluaciones" class="btn btn-info w-100"&gt;📊 Evaluaciones&lt;/a&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="col-md-4 mt-3"&gt;&lt;a href="http://localhost/colegio_rosario/public/index.php/evaluaciones/exportarCSV" class="btn btn-danger w-100"&gt;⬇ Exportar CSV&lt;/a&gt;<br/>
+    &lt;/div&gt;&lt;!-- ================= PROFESOR ================= --&gt; &lt;!-- ================= ESTUDIANTE ================= --&gt;<br/>
+   &lt;/div&gt;&lt;!-- ================= GRÁFICA SOLO ADMIN ================= --&gt;<br/>
+   &lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;<br/>
+   &lt;canvas id="grafica" height="555" style="display: block; box-sizing: border-box; height: 370px; width: 1110px;" width="1665"&gt;&lt;/canvas&gt;<br/>
+   &lt;script&gt;<br/>
+const ctx = document.getElementById('grafica');<br/>
+<br/>
+new Chart(ctx, {<br/>
+    type: 'bar',<br/>
+    data: {<br/>
+        labels: ['Estudiantes', 'Profesores', 'Materias', 'Cursos'],<br/>
+        datasets: [{<br/>
+            label: 'Cantidad',<br/>
+            data: [<br/>
+                4,<br/>
+                4,<br/>
+                7,<br/>
+                5            ],<br/>
+            borderWidth: 1<br/>
+        }]<br/>
+    }<br/>
+});<br/>
+&lt;/script&gt;<br/>
+  &lt;/div&gt;<br/>
+  &lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"&gt;&lt;/script&gt;<br/>
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;<br/>
+ &lt;/body&gt;<br/>
+&lt;/html&gt;</code></pre></div></body></html>

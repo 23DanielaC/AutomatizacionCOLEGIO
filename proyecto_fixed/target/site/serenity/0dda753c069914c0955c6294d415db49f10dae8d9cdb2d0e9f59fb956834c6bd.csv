@@ -1,0 +1,4 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Panel principal del administrador","Administrador visualiza el panel principal","SUCCESS","2026-06-20T12:46:17.2868087-05:00[America/Bogota]","0.0","9.9"
+"Gestion de inscripciones por administrador","Administrador consulta inscripciones","SUCCESS","2026-06-20T12:46:58.3839796-05:00[America/Bogota]","0.0","9.48"
+"Reportes academicos del administrador","Administrador consulta reporte de notas","SUCCESS","2026-06-20T12:47:19.7523852-05:00[America/Bogota]","0.0","9.64"

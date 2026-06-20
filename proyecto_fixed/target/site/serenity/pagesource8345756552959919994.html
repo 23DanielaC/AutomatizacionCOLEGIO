@@ -1,0 +1,68 @@
+<html lang='en'><head><link href='prism/prism.css' rel='stylesheet' /></head><body><script src='prism/prism.js'></script><body><div><pre><code class='language-html'>&lt;html lang="es"&gt;<br/>
+ &lt;head&gt;<br/>
+  &lt;meta charset="UTF-8"&gt;<br/>
+  &lt;title&gt;Colegio Rosario&lt;/title&gt;<br/>
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"&gt;<br/>
+  &lt;style&gt;<br/>
+        .card-pro {<br/>
+            border-radius: 15px;<br/>
+            transition: 0.3s;<br/>
+        }<br/>
+        .card-pro:hover {<br/>
+            transform: scale(1.05);<br/>
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);<br/>
+        }<br/>
+    &lt;/style&gt;<br/>
+ &lt;/head&gt;<br/>
+ &lt;body&gt;<br/>
+  &lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;&lt;a class="navbar-brand" href="http://localhost/colegio_rosario/public/index.php/dashboard"&gt;🎓 Colegio Rosario&lt;/a&gt; &lt;button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu"&gt; &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt; &lt;/button&gt;<br/>
+   &lt;div class="collapse navbar-collapse" id="navbarMenu"&gt;<br/>
+    &lt;ul class="navbar-nav mr-auto"&gt;<br/>
+     &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="http://localhost/colegio_rosario/public/index.php/estudiantes"&gt;👨‍🎓 Estudiantes&lt;/a&gt;&lt;/li&gt;<br/>
+     &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="http://localhost/colegio_rosario/public/index.php/evaluaciones"&gt;📝 Evaluaciones&lt;/a&gt;&lt;/li&gt;<br/>
+    &lt;/ul&gt;<br/>
+    &lt;div class="navbar-text"&gt;&lt;span class="text-white mr-3"&gt; 👨‍🏫 Profesor Carlos Martínez &lt;/span&gt; &lt;a href="http://localhost/colegio_rosario/public/index.php/logout" class="btn btn-danger btn-sm"&gt;Cerrar sesión&lt;/a&gt;<br/>
+    &lt;/div&gt;<br/>
+   &lt;/div&gt;<br/>
+  &lt;/nav&gt;<br/>
+  &lt;div class="container mt-4"&gt;<br/>
+   &lt;div class="container py-4" style="max-width:700px"&gt;<br/>
+    &lt;div class="d-flex align-items-center mb-4"&gt;&lt;a href="http://localhost/colegio_rosario/public/evaluaciones" class="btn btn-outline-secondary me-3"&gt; &lt;i class="bi bi-arrow-left"&gt;&lt;/i&gt; &lt;/a&gt;<br/>
+     &lt;h2 class="mb-0"&gt;&lt;i class="bi bi-clipboard-plus me-2"&gt;&lt;/i&gt;Nueva Evaluación&lt;/h2&gt;<br/>
+    &lt;/div&gt;<br/>
+    &lt;div class="card shadow-sm"&gt;<br/>
+     &lt;div class="card-body"&gt;<br/>
+      &lt;form action="http://localhost/colegio_rosario/public/evaluaciones/guardar" method="post"&gt;&lt;input type="hidden" name="csrf_test_name" value="c0a12bf091c00d702076daae7fd8ad66"&gt;<br/>
+       &lt;div class="mb-3"&gt;&lt;label class="form-label fw-semibold"&gt;Título *&lt;/label&gt; &lt;input type="text" name="titulo" class="form-control" value="" placeholder="Ej: Parcial Primer Período" required&gt;<br/>
+       &lt;/div&gt;<br/>
+       &lt;div class="mb-3"&gt;&lt;label class="form-label fw-semibold"&gt;Descripción&lt;/label&gt; &lt;textarea name="descripcion" class="form-control" rows="2" placeholder="Temas evaluados, instrucciones..."&gt;&lt;/textarea&gt;<br/>
+       &lt;/div&gt;<br/>
+       &lt;div class="row g-3 mb-3"&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Materia *&lt;/label&gt; &lt;select name="materia_id" class="form-select" required&gt; &lt;option value=""&gt;-- Seleccionar --&lt;/option&gt; &lt;option value="1"&gt; Matemáticas &lt;/option&gt; &lt;option value="2"&gt; Lengua Castellana &lt;/option&gt; &lt;option value="3"&gt; Ciencias Naturales &lt;/option&gt; &lt;option value="4"&gt; Inglés &lt;/option&gt; &lt;option value="5"&gt; Ciencias Sociales &lt;/option&gt; &lt;option value="6"&gt; Educación Física &lt;/option&gt; &lt;option value="7"&gt; Tecnología e Informática &lt;/option&gt; &lt;/select&gt;<br/>
+        &lt;/div&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Curso *&lt;/label&gt; &lt;select name="curso_id" class="form-select" required&gt; &lt;option value=""&gt;-- Seleccionar --&lt;/option&gt; &lt;option value="1"&gt; Sexto A &lt;/option&gt; &lt;option value="2"&gt; Sexto B1 &lt;/option&gt; &lt;option value="3"&gt; Séptimo A &lt;/option&gt; &lt;option value="4"&gt; Octavo A &lt;/option&gt; &lt;option value="5"&gt; Noveno A &lt;/option&gt; &lt;/select&gt;<br/>
+        &lt;/div&gt;<br/>
+       &lt;/div&gt;<br/>
+       &lt;div class="row g-3 mb-3"&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Profesor *&lt;/label&gt; &lt;select name="profesor_id" class="form-select" required&gt; &lt;option value=""&gt;-- Seleccionar --&lt;/option&gt; &lt;option value="1"&gt; Carlos g &lt;/option&gt; &lt;option value="2"&gt; Laura &lt;/option&gt; &lt;option value="3"&gt; Andrés &lt;/option&gt; &lt;option value="4"&gt; Diana &lt;/option&gt; &lt;/select&gt;<br/>
+        &lt;/div&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Tipo *&lt;/label&gt; &lt;select name="tipo" class="form-select" required&gt; &lt;option value=""&gt;-- Seleccionar --&lt;/option&gt; &lt;option value="examen"&gt;Examen&lt;/option&gt; &lt;option value="taller"&gt;Taller&lt;/option&gt; &lt;option value="tarea"&gt;Tarea&lt;/option&gt; &lt;option value="proyecto"&gt;Proyecto&lt;/option&gt; &lt;option value="quiz"&gt;Quiz&lt;/option&gt; &lt;/select&gt;<br/>
+        &lt;/div&gt;<br/>
+       &lt;/div&gt;<br/>
+       &lt;div class="row g-3 mb-4"&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Fecha *&lt;/label&gt; &lt;input type="date" name="fecha" class="form-control" value="" required&gt;<br/>
+        &lt;/div&gt;<br/>
+        &lt;div class="col-md-6"&gt;&lt;label class="form-label fw-semibold"&gt;Porcentaje (%) *&lt;/label&gt; &lt;input type="number" name="porcentaje" class="form-control" value="" min="1" max="100" placeholder="Ej: 30" required&gt;<br/>
+        &lt;/div&gt;<br/>
+       &lt;/div&gt;<br/>
+       &lt;div class="d-flex gap-2"&gt;&lt;button type="submit" class="btn btn-primary px-4"&gt; &lt;i class="bi bi-save me-1"&gt;&lt;/i&gt;Guardar &lt;/button&gt; &lt;a href="http://localhost/colegio_rosario/public/evaluaciones" class="btn btn-outline-secondary px-4"&gt;Cancelar&lt;/a&gt;<br/>
+       &lt;/div&gt;<br/>
+      &lt;/form&gt;<br/>
+     &lt;/div&gt;<br/>
+    &lt;/div&gt;<br/>
+   &lt;/div&gt;<br/>
+  &lt;/div&gt;<br/>
+  &lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"&gt;&lt;/script&gt;<br/>
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;<br/>
+ &lt;/body&gt;<br/>
+&lt;/html&gt;</code></pre></div></body></html>

@@ -1,0 +1,92 @@
+// ============================================================
+// build.gradle - AutomatizacionInternet
+// Gradle 8 + Serenity 3.9.8 + Screenplay + Cucumber 7
+// ============================================================
+
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '3.9.8'
+}
+
+group   'co.com.AutomatizacionInternet'
+version '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+ext {
+    serenityVersion         = '3.9.8'
+    serenityCucumberVersion = '3.9.8'
+    cucumberVersion         = '7.14.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-parameters']
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.maven.apache.org/maven2/' }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'org.seleniumhq.selenium:selenium-java:4.10.0'
+        force 'org.seleniumhq.selenium:selenium-chrome-driver:4.10.0'
+        force 'org.seleniumhq.selenium:selenium-remote-driver:4.10.0'
+        force 'org.seleniumhq.selenium:selenium-support:4.10.0'
+        force 'org.seleniumhq.selenium:selenium-api:4.10.0'
+    }
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityCucumberVersion}"
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+    testImplementation 'org.slf4j:slf4j-api:2.0.16'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.16'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+}
+
+tasks.register('liberarProcesosTest') {
+    group = 'verification'
+    description = 'Detiene daemons Gradle y ChromeDriver que bloquean build/ en Windows'
+    doLast {
+        def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+        if (isWindows) {
+            exec {
+                ignoreExitValue true
+                commandLine 'cmd', '/c', 'taskkill /F /IM chromedriver.exe /T 2>nul'
+            }
+        }
+    }
+}
+
+clean {
+    dependsOn liberarProcesosTest
+}
+
+test {
+    useJUnit()
+    include '**/TodosLosTestsRunner.class'
+    jvmArgs '-Djava.awt.headless=true'
+    maxParallelForks = 1
+    finalizedBy 'aggregate'
+}
+
+tasks.register('testLimpio') {
+    group = 'verification'
+    description = 'Limpia procesos bloqueados, borra build y ejecuta la suite'
+    dependsOn clean, test
+}

@@ -1,0 +1,8 @@
+"Story","Title","Result","Date","Stability","Duration (s)"
+"Validaciones de inicio de sesion en Colegio Rosario","Correo con caracteres especiales","SUCCESS","2026-06-20T12:54:54.8034909-05:00[America/Bogota]","0.0","8.94"
+"Validaciones de inicio de sesion en Colegio Rosario","Contrasena compuesta solo por espacios","SUCCESS","2026-06-20T12:55:04.3231911-05:00[America/Bogota]","0.0","11.79"
+"Validaciones de inicio de sesion en Colegio Rosario","Correo valido rodeado de espacios","SUCCESS","2026-06-20T12:55:17.0229428-05:00[America/Bogota]","0.0","13.29"
+"Validaciones de inicio de sesion en Colegio Rosario","Correo con longitud excesiva","SUCCESS","2026-06-20T12:55:30.9428691-05:00[America/Bogota]","0.0","9.24"
+"Validaciones de inicio de sesion en Colegio Rosario","Correo con caracteres especiales","SUCCESS","2026-06-20T11:34:07.2521871-05:00[America/Bogota]","0.0","5.02"
+"Validaciones de inicio de sesion en Colegio Rosario","Contrasena compuesta solo por espacios","SUCCESS","2026-06-20T11:34:12.8894889-05:00[America/Bogota]","0.0","5.52"
+"Validaciones de inicio de sesion en Colegio Rosario","Correo con longitud excesiva","SUCCESS","2026-06-20T11:34:38.1254171-05:00[America/Bogota]","0.0","5.28"
